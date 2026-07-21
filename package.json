@@ -1,0 +1,41 @@
+{
+  "name": "test4_cypress_cucumber",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run",
+    "generate-report": "node generate-report.js"
+  },
+  "keywords": [
+    "cypress",
+    "cucumber",
+    "bdd",
+    "e2e",
+    "testing"
+  ],
+  "author": "Ruslan",
+  "license": "ISC",
+  "description": "BDD E2E tests for Telnyx using Cypress and Cucumber",
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^26.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@faker-js/faker": "^9.9.0",
+    "@types/node": "^26.1.1",
+    "cypress": "^15.18.1",
+    "esbuild": "^0.28.1",
+    "multiple-cucumber-html-reporter": "^3.10.0",
+    "typescript": "^6.0.3"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/e2e/step_definitions/**/*.{js,ts}"
+    ],
+    "json": {
+      "enabled": true,
+      "output": "cypress/reports/cucumber-json/cucumber-report.json"
+    }
+  }
+}
